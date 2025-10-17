@@ -1,0 +1,132 @@
+:root {
+  --black: #111;
+  --white: #fff;
+  --brown-dark: #5a3e2b;
+  --brown-pastel: #c9b39a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  background-color: var(--black);
+  color: var(--white);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--brown-pastel);
+}
+
+.nav-right a {
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.nav-right a:hover {
+  color: var(--brown-pastel);
+}
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 96px;
+  color: var(--brown-pastel);
+  letter-spacing: 2px;
+}
+
+.hero .tagline {
+  font-size: 22px;
+  color: #e6e6e6;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+/* Produk */
+.products-section {
+  background-color: var(--white);
+  text-align: center;
+  padding: 100px 40px;
+}
+
+.products-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: var(--brown-dark);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.card p {
+  padding: 14px;
+  font-size: 15px;
+  color: var(--black);
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  background-color: var(--black);
+  color: var(--brown-pastel);
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+}

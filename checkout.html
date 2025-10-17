@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - ReVibe.id</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0e0e0e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .checkout-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 0 25px rgba(224, 192, 151, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #e0c097;
+      font-size: 2em;
+      margin-bottom: 25px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      text-align: left;
+      font-size: 0.95em;
+      color: #e0c097;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      outline: none;
+      width: 100%;
+    }
+
+    input[type="file"] {
+      background: none;
+      color: #ccc;
+    }
+
+    button {
+      background: #e0c097;
+      color: #1a1a1a;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #caa471;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-top: 25px;
+      color: #e0c097;
+      text-decoration: none;
+      font-size: 0.9em;
+      transition: color 0.3s;
+    }
+
+    .back-home:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-container">
+    <h1>Checkout Produk</h1>
+    <form id="checkoutForm">
+      <label>Nama Lengkap</label>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label>Alamat Lengkap</label>
+      <textarea id="alamat" placeholder="Masukkan alamat lengkap" rows="3" required></textarea>
+
+      <label>Nama Produk</label>
+      <input type="text" id="produk" placeholder="Nama baju yang di-checkout" required>
+
+      <label>Bukti Pembayaran</label>
+      <input type="file" id="bukti" accept="image/*" required>
+
+      <button type="button" onclick="sendToWhatsApp()">Kirim ke WhatsApp Admin</button>
+    </form>
+
+    <a href="katalog.html" class="back-home">← Kembali ke Katalog</a>
+  </div>
+
+  <script>
+    function sendToWhatsApp() {
+      const nama = document.getElementById("nama").value;
+      const alamat = document.getElementById("alamat").value;
+      const produk = document.getElementById("produk").value;
+
+      // Ganti nomor admin di sini (pakai format internasional tanpa +)
+      const adminNumber = "6281234567890";
+
+      const message = `Halo Admin ReVibe.id!%0ASaya ingin melakukan checkout dengan detail berikut:%0A%0A👤 Nama: ${nama}%0A🏠 Alamat: ${alamat}%0A👕 Produk: ${produk}%0A%0A📎 Bukti pembayaran saya sudah saya upload di form checkout.`;
+
+      const whatsappURL = `https://wa.me/${adminNumber}?text=${message}`;
+      window.open(whatsappURL, "_blank");
+    }
+  </script>
+
+</body>
+</html>
